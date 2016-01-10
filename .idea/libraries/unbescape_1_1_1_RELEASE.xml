@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="unbescape-1.1.1.RELEASE">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/app/libs/unbescape-1.1.1.RELEASE.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

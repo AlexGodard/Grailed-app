@@ -1,0 +1,96 @@
+package me.godard.grailed_app.adapters;
+
+import android.content.Context;
+import android.graphics.Paint;
+import android.net.Uri;
+import android.support.v7.widget.RecyclerView;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.squareup.picasso.Picasso;
+
+import java.util.ArrayList;
+
+import me.godard.grailed_app.R;
+import me.godard.grailed_app.models.Listing;
+import me.godard.grailed_app.ui.BrowseActivity;
+import me.godard.grailed_app.ui.MainActivity;
+
+/**
+ * Created by alexgodard on 8/23/15.
+ */
+public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.ListingViewHolder>{
+
+    ArrayList<Listing> listings = null;
+    private LayoutInflater inflater;
+    public static final String TAG = ListingsAdapter.class.getSimpleName();
+
+    public ListingsAdapter(Context context, ArrayList<Listing> listings) {
+        inflater = LayoutInflater.from(context);
+        this.listings = listings;
+    }
+
+    @Override
+    public ListingViewHolder onCreateViewHolder(ViewGroup viewGroup, int i){
+        View view = inflater.inflate(R.layout.grid_cell_layout, viewGroup, false);
+        ListingViewHolder holder = new ListingViewHolder(view);
+        return holder;
+    }
+
+
+    class ListingViewHolder extends RecyclerView.ViewHolder {
+        ImageView coverPhoto;
+        TextView designer;
+        TextView title;
+        TextView originalPrice;
+        TextView currentPrice;
+        TextView size;
+
+        public ListingViewHolder(View itemView){
+            super(itemView);
+            coverPhoto = (ImageView) itemView.findViewById(R.id.imgCoverPhoto);
+            designer = (TextView) itemView.findViewById(R.id.txtDesigner);
+            title = (TextView) itemView.findViewById(R.id.txtTitle);
+            originalPrice = (TextView) itemView.findViewById(R.id.txtSlashedPrice);
+            currentPrice = (TextView) itemView.findViewById(R.id.txtPrice);
+            size = (TextView) itemView.findViewById(R.id.txtSize);
+            itemView.setOnClickListener(BrowseActivity.listingOnClickListener);
+        }
+    }
+
+    @Override
+    public void onBindViewHolder(ListingViewHolder listingViewHolder, int i) {
+        Listing listing = listings.get(i);
+        listingViewHolder.title.setText(listing.getTitle());
+        listingViewHolder.designer.setText(listing.getDesigner().getName().toUpperCase());
+        listingViewHolder.currentPrice.setText("$" + String.valueOf(listing.getPrice()) + " | ");
+
+        String prices = "" + listing.getTitle();
+        for (int j = 0; j < listing.getPriceDrops().size(); j++) {
+            prices += + j + "- " + listing.getPriceDrops().get(j) + " ";
+        }
+
+        Log.e(TAG, prices);
+        if (listing.getPriceDrops().size() > 1) {
+            listingViewHolder.originalPrice.setText("$" + listing.getPriceDrops().get(0).toString());
+            listingViewHolder.originalPrice.setPaintFlags(listingViewHolder.originalPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+        } else {
+            listingViewHolder.originalPrice.setText("");
+        }
+        listingViewHolder.size.setText(listing.getSize().toUpperCase());
+        Log.e(TAG, listingViewHolder.size.getText().toString());
+        Uri uri = Uri.parse(listing.getCoverPhoto());
+        Context context = listingViewHolder.coverPhoto.getContext();
+        Picasso.with(context).load(uri).into(listingViewHolder.coverPhoto);
+    }
+
+    @Override
+    public int getItemCount() {
+        return listings.size();
+    }
+}
