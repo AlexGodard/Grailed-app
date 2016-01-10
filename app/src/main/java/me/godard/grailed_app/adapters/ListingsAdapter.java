@@ -18,7 +18,7 @@ import java.util.ArrayList;
 
 import me.godard.grailed_app.R;
 import me.godard.grailed_app.models.Listing;
-import me.godard.grailed_app.ui.BrowseActivity;
+import me.godard.grailed_app.ui.BrowseFragment;
 import me.godard.grailed_app.ui.MainActivity;
 
 /**
@@ -59,7 +59,7 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
             originalPrice = (TextView) itemView.findViewById(R.id.txtSlashedPrice);
             currentPrice = (TextView) itemView.findViewById(R.id.txtPrice);
             size = (TextView) itemView.findViewById(R.id.txtSize);
-            itemView.setOnClickListener(BrowseActivity.listingOnClickListener);
+            itemView.setOnClickListener(BrowseFragment.listingOnClickListener);
         }
     }
 
@@ -84,7 +84,8 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
         }
         listingViewHolder.size.setText(listing.getSize().toUpperCase());
         Log.e(TAG, listingViewHolder.size.getText().toString());
-        Uri uri = Uri.parse(listing.getCoverPhoto());
+        // Website is using API, add API url before link
+        Uri uri = Uri.parse("https://process.filepicker.io/AJdAgnqCST4iPtnUxiGtTz/rotate=deg:exif/rotate=deg:0/resize=width:960,fit:crop/output=format:jpg,compress:true,quality:95/" + listing.getCoverPhoto());
         Context context = listingViewHolder.coverPhoto.getContext();
         Picasso.with(context).load(uri).into(listingViewHolder.coverPhoto);
     }

@@ -1,7 +1,10 @@
 package me.godard.grailed_app.ui;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.support.design.widget.TabLayout;
 import android.support.v4.app.Fragment;
@@ -36,6 +39,7 @@ import java.text.ParseException;
 
 import butterknife.ButterKnife;
 import butterknife.InjectView;
+import me.godard.grailed_app.AlertDialogFragment;
 import me.godard.grailed_app.R;
 import me.godard.grailed_app.adapters.PhotosAdapter;
 
@@ -44,7 +48,7 @@ import me.godard.grailed_app.adapters.PhotosAdapter;
  */
 public class MainActivity extends AppCompatActivity {
 
-    private Toolbar mToolbar;
+    //private Toolbar mToolbar;
     private TabLayout mTabLayout;
     private ViewPager mPager;
     private MyPagerAdapter mAdapter;
@@ -53,10 +57,10 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        mToolbar = (Toolbar) findViewById(R.id.app_bar);
+        //mToolbar = (Toolbar) findViewById(R.id.app_bar);
         mPager = (ViewPager) findViewById(R.id.pager);
         mTabLayout = (TabLayout) findViewById(R.id.tab_layout);
-        setSupportActionBar(mToolbar);
+        //setSupportActionBar(mToolbar);
         mAdapter = new MyPagerAdapter(getSupportFragmentManager());
 
 
@@ -66,6 +70,13 @@ public class MainActivity extends AppCompatActivity {
 
         mTabLayout.setupWithViewPager(mPager);
         mPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(mTabLayout));
+
+        if (isNetworkAvailable()) {
+
+        }
+        else {
+            Toast.makeText(this, getString(R.string.network_unavailable_message), Toast.LENGTH_LONG).show();
+        }
     }
 
 
@@ -118,6 +129,16 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private boolean isNetworkAvailable() {
+        ConnectivityManager manager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo networkInfo = manager.getActiveNetworkInfo();
+        boolean isAvailable = false;
+        if (networkInfo != null && networkInfo.isConnected()) {
+            isAvailable = true;
+        }
+
+        return isAvailable;
+    }
 
 }
 class MyPagerAdapter extends FragmentStatePagerAdapter{
@@ -131,12 +152,13 @@ class MyPagerAdapter extends FragmentStatePagerAdapter{
         // New instance is used because MyFragment needs to have an empty constructor, therefore can not be overridden
         MainActivity.MyFragment myFragment = MainActivity.MyFragment.newInstance(position);
         //MainActivity.MyFragment myFragment = new MainActivity.MyFragment();
-        return myFragment;
 
         // First tab is BrowseActivity, second is Filters
-        /*switch (position) {
-            case 0:
-        }*/
+        switch (position) {
+            case 0: return new BrowseFragment();
+            case 1: return new FiltersFragment();
+            default: return myFragment;
+        }
     }
 
     @Override
@@ -147,6 +169,11 @@ class MyPagerAdapter extends FragmentStatePagerAdapter{
     @Override
     public CharSequence getPageTitle(int position) {
         //return super.getPageTitle(position);
-        return "Tab " + position;
+        switch (position){
+            case 0: return "Browse";
+            case 1: return "Filters";
+            default: return "Tab " + position;
+        }
+
     }
 }

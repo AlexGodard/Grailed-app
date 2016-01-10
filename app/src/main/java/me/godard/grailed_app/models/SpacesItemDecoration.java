@@ -29,6 +29,6 @@ public class SpacesItemDecoration extends RecyclerView.ItemDecoration {
         if(parent.getChildLayoutPosition(view)%2==0){
             outRect.right = space;
         }
-        outRect.bottom = space + 40;
+        outRect.bottom = space;
     }
 }

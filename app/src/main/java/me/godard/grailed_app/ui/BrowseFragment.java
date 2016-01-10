@@ -6,10 +6,13 @@ import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.support.v4.app.Fragment;
 import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.squareup.okhttp.Call;
@@ -33,9 +36,9 @@ import me.godard.grailed_app.models.Listing;
 import me.godard.grailed_app.R;
 import me.godard.grailed_app.models.SpacesItemDecoration;
 
-public class BrowseActivity extends Activity {
+public class BrowseFragment extends Fragment {
 
-    public static final String TAG = BrowseActivity.class.getSimpleName();
+    public static final String TAG = BrowseFragment.class.getSimpleName();
 
     private ArrayList<Listing> listings = new ArrayList<Listing>();
     SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
@@ -47,18 +50,23 @@ public class BrowseActivity extends Activity {
     boolean loading = true;
     int pastVisiblesItems, visibleItemCount, totalItemCount;
 
+    public BrowseFragment(){
+
+    }
+
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_browse);
+        //setContentView(R.layout.fragment_browse);
+        View view = inflater.inflate(R.layout.fragment_browse, container, false);
 
         listingOnClickListener = new ListingOnClickListener();
 
-        recyclerView = (RecyclerView) findViewById(R.id.rvListings);
+        recyclerView = (RecyclerView) view.findViewById(R.id.rvListings);
         recyclerView.setHasFixedSize(true);
 
-        final GridLayoutManager layoutManager = new GridLayoutManager(this, 2);
+        final GridLayoutManager layoutManager = new GridLayoutManager(getActivity(), 2);
         recyclerView.setLayoutManager(layoutManager);
 
         int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.spacing);
@@ -89,55 +97,45 @@ public class BrowseActivity extends Activity {
 
         String last60listingsUrl = "http://app.godard.me/listings/page/1";
 
-        if (isNetworkAvailable()) {
-            OkHttpClient client = new OkHttpClient();
-            Request request = new Request.Builder()
-                    .url(last60listingsUrl)
-                    .build();
+        OkHttpClient client = new OkHttpClient();
+        Request request = new Request.Builder()
+                .url(last60listingsUrl)
+                .build();
 
-            Call call = client.newCall(request);
-            call.enqueue(new Callback() {
-                @Override
-                public void onFailure(Request request, IOException e) {
+        Call call = client.newCall(request);
+        call.enqueue(new Callback() {
+            @Override
+            public void onFailure(Request request, IOException e) {
 
-                }
+            }
 
-                @Override
-                public void onResponse(Response response) throws IOException {
-                    try {
-                        String jsonData = response.body().string();
-                        Log.v(TAG, "We're in BrowseActivity");
-                        if (response.isSuccessful()) {
-                            listings = getListings(jsonData);
+            @Override
+            public void onResponse(Response response) throws IOException {
+                try {
+                    String jsonData = response.body().string();
+                    Log.v(TAG, "We're in BrowseActivity");
+                    if (response.isSuccessful()) {
+                        listings = getListings(jsonData);
 
 
-                            runOnUiThread(new Runnable() {
-                                @Override
-                                public void run() {
-                                    listingsAdapter = new ListingsAdapter(getBaseContext(), listings);
-                                    recyclerView.setAdapter(listingsAdapter);
-                                }
-                            });
-                        } else {
-                            alertUserAboutError();
-                        }
-                    } catch (IOException e) {
-                        Log.e(TAG, "Exception caught: ", e);
-                    } catch (JSONException e) {
-                        Log.e(TAG, "Exception caught: ", e);
-                    } catch (ParseException e) {
-                        Log.e(TAG, "Exception caught: ", e);
+                        getActivity().runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                listingsAdapter = new ListingsAdapter(/*getBaseContext()*/getActivity(), listings);
+                                recyclerView.setAdapter(listingsAdapter);
+                            }
+                        });
+                    } else {
+                        alertUserAboutError();
                     }
+                } catch (IOException | ParseException | JSONException e) {
+                    Log.e(TAG, "Exception caught: ", e);
                 }
-            });
-        }
-        else {
-            Toast.makeText(this, getString(R.string.network_unavailable_message), Toast.LENGTH_LONG).show();
-        }
-    }
+            }
+        });
 
-    private void fetchItems(){
-
+        //return super.onCreateView(inflater, container, savedInstanceState);
+        return view;
     }
 
     private ArrayList<Listing> getListings(String jsonData) throws JSONException, ParseException {
@@ -174,22 +172,6 @@ public class BrowseActivity extends Activity {
         return listings;
     }
 
-    private boolean isNetworkAvailable() {
-        ConnectivityManager manager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo networkInfo = manager.getActiveNetworkInfo();
-        boolean isAvailable = false;
-        if (networkInfo != null && networkInfo.isConnected()) {
-            isAvailable = true;
-        }
-
-        return isAvailable;
-    }
-
-    private void alertUserAboutError() {
-        AlertDialogFragment dialog = new AlertDialogFragment();
-        dialog.show(getFragmentManager(), "error_dialog");
-    }
-
     public class ListingOnClickListener implements View.OnClickListener {
 
         @Override
@@ -203,20 +185,23 @@ public class BrowseActivity extends Activity {
 
     private String getSelectedListingUrl(View view){
         int selectedItemPosition = recyclerView.getChildAdapterPosition(view);
-        String url = "http://app.godard.me/listings/" + listings.get(selectedItemPosition).getId();
-        return url;
+        return "http://app.godard.me/listings/" + listings.get(selectedItemPosition).getId();
     }
 
     private String getSelectedListingCategory(View view){
         int selectedItemPosition = recyclerView.getChildAdapterPosition(view);
-        String category = listings.get(selectedItemPosition).getCategory();
-        return category;
+        return listings.get(selectedItemPosition).getCategory();
     }
 
     private void showSelectedListing(String listingUrl, String extraCategory) {
-        Intent intent = new Intent(this, ListingActivity.class);
+        Intent intent = new Intent(/*this*/getActivity(), ListingActivity.class);
         intent.putExtra("listingUrl", listingUrl);
         intent.putExtra("category", extraCategory);
         startActivity(intent);
+    }
+
+    private void alertUserAboutError() {
+        AlertDialogFragment dialog = new AlertDialogFragment();
+        dialog.show(getActivity().getFragmentManager(), "error_dialog");
     }
 }
