@@ -7,6 +7,7 @@ import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Point;
@@ -18,10 +19,12 @@ import android.support.v7.widget.GridLayoutManager;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout.*;
 import android.widget.TextView;
@@ -49,8 +52,8 @@ import me.godard.grailed_app.adapters.PhotosAdapter;
 import me.godard.grailed_app.models.Comment;
 import me.godard.grailed_app.models.Listing;
 import me.godard.grailed_app.R;
+import me.godard.grailed_app.models.PreCachingLinearLayoutManager;
 import me.godard.grailed_app.models.User;
-import uk.co.senab.photoview.PhotoViewAttacher;
 
 
 public class ListingActivity extends Activity {
@@ -58,18 +61,9 @@ public class ListingActivity extends Activity {
     public static final String TAG = ListingActivity.class.getSimpleName();
 
     private RecyclerView.LayoutManager layoutManager;
-    public static View.OnClickListener photoOnClickListener;
+    //public static View.OnClickListener photoOnClickListener;
     private static RecyclerView recyclerView;
     private static PhotosAdapter photosAdapter;
-
-    // Hold a reference to the current animator,
-    // so that it can be canceled mid-way.
-    private Animator mCurrentAnimator;
-
-    // The system "short" animation time duration, in milliseconds. This
-    // duration is ideal for subtle animations or animations that occur
-    // very frequently.
-    private int mShortAnimationDuration;
 
     private Listing listing = new Listing();
 
@@ -77,11 +71,13 @@ public class ListingActivity extends Activity {
     @InjectView(R.id.txtCategory) TextView txtCategory;
     @InjectView(R.id.txtAddedToFittingRoomCount) TextView txtAddedToFittingRoomCount;
     @InjectView(R.id.txtBoughtAndSold) TextView txtBoughtAndSold;
-    @InjectView(R.id.txtCommunicationScore) TextView txtCommunicationScore;
+
     @InjectView(R.id.txtDescription) TextView txtDescription;
     @InjectView(R.id.txtDesigner) TextView txtDesigner;
+    /*@InjectView(R.id.txtCommunicationScore) TextView txtCommunicationScore;
     @InjectView(R.id.txtFastShipperScore) TextView txtFastShipperScore;
-    @InjectView(R.id.txtItemAsDescribedScore) TextView txtItemAsDescribedScore;
+    @InjectView(R.id.txtItemAsDescribedScore) TextView txtItemAsDescribedScore;*/
+    @InjectView(R.id.txtScore) TextView txtScore;
     @InjectView(R.id.txtLocation) TextView txtLocation;
     @InjectView(R.id.txtMeasurements) TextView txtMeasurements;
     @InjectView(R.id.txtPrice) TextView txtPrice;
@@ -91,6 +87,7 @@ public class ListingActivity extends Activity {
     @InjectView(R.id.txtSlashedPrice) TextView txtSlashedPrice;
     @InjectView(R.id.layComments) LinearLayout layComments;
     @InjectView(R.id.lblComments) TextView lblComments;
+    @InjectView(R.id.btnWebLink) Button btnWebLink;
 
 
     @Override
@@ -103,11 +100,8 @@ public class ListingActivity extends Activity {
         recyclerView.setHasFixedSize(true);
 
 
-        // Retrieve and cache the system's default "short" animation time.
-        mShortAnimationDuration = getResources().getInteger(
-                android.R.integer.config_shortAnimTime);
-
-        layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        //layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        layoutManager = new PreCachingLinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
         recyclerView.setLayoutManager(layoutManager);
 
         if (isNetworkAvailable()) {
@@ -164,12 +158,13 @@ public class ListingActivity extends Activity {
         Log.e(TAG, txtCategory.getText().toString());
         txtAddedToFittingRoomCount.setText(listing.getAddedToFittingRoomCount() + "");
         txtBoughtAndSold.setText("Bought & Sold " + listing.getSeller().getBoughtAndSoldCount() + " items");
-        if (listing.getSeller().getCommunicationScore() == 0.0) {
-           txtCommunicationScore.setText("No feedback yet");
+        if (listing.getSeller().getScore() == 0.0) {
+           txtScore.setText("No feedback yet");
         } else {
-            txtCommunicationScore.setText("Communication " + listing.getSeller().getCommunicationScore() + " / 5");
+            /*txtCommunicationScore.setText("Communication " + listing.getSeller().getCommunicationScore() + " / 5");
             txtFastShipperScore.setText("Fast Shipper " + listing.getSeller().getFastShipperScore() + " / 5");
-            txtItemAsDescribedScore.setText("Item As Described " + listing.getSeller().getItemAsDescribedScore() + " / 5");
+            txtItemAsDescribedScore.setText("Item As Described " + listing.getSeller().getItemAsDescribedScore() + " / 5");*/
+            txtScore.setText("Feedback " + listing.getSeller().getScore() + " / 5");
         }
 
         txtDescription.setText(listing.getDescription().replaceAll("<br>", "\n"));
@@ -187,9 +182,14 @@ public class ListingActivity extends Activity {
         } else {
             txtPrice.setText("$" + listing.getPrice());
         }
-        txtShipping.setText("+$" + listing.getShippingPrice() + " shipping to " + listing.getShippingTo());
+        if (listing.getShippingTo().equals("")) {
+            txtShipping.setText("Shipping included");
+        } else {
+            txtShipping.setText("+$" + listing.getShippingPrice() + " shipping to " + listing.getShippingTo());
+        }
 
-        txtTitleAndSize.setText(listing.getTitle() + " | " + listing.getSize());
+        // If size is an empty string, mark item as "One Size"
+        txtTitleAndSize.setText(listing.getTitle() + " | " + (listing.getSize().equals("") ? "ONE SIZE" : listing.getSize()));
         lblSellerDetails.setText(listing.getSeller().getUsername() + "'s Details");
 
         if (listing.getComments().size() == 0){
@@ -219,8 +219,21 @@ public class ListingActivity extends Activity {
 
 
         }
-        photosAdapter = new PhotosAdapter(getBaseContext(), listing.getPhotos());
+        Resources r = getResources();
+        float px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 400, r.getDisplayMetrics());
+        photosAdapter = new PhotosAdapter(getBaseContext(), listing.getPhotos(), (int) px);
         recyclerView.setAdapter(photosAdapter);
+
+        // Attach web view button listener
+        btnWebLink.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent intent = new Intent(getBaseContext(), WebViewActivity.class);
+                intent.putExtra("ID", listing.getId());
+                startActivity(intent);
+            }
+        });
 
     }
 
@@ -309,9 +322,11 @@ public class ListingActivity extends Activity {
         user.setHeightAndWeigth(jsonSeller.getString("heightAndWeight"));
         user.setUsername(jsonSeller.getString("username"));
         try {
+            user.setScore(jsonSeller.getDouble("score"));
             user.setCommunicationScore(jsonSeller.getDouble("communicationScore"));
             user.setFastShipperScore(jsonSeller.getDouble("fastShipperScore"));
             user.setItemAsDescribedScore(jsonSeller.getDouble("itemAsDescribedScore"));
+
         } catch (Exception e) {
 
         }
@@ -346,16 +361,5 @@ public class ListingActivity extends Activity {
 
     private String capitalize(final String line) {
         return Character.toUpperCase(line.charAt(0)) + line.substring(1);
-    }
-
-    private class PhotoTapListener implements PhotoViewAttacher.OnPhotoTapListener {
-
-        @Override
-        public void onPhotoTap(View view, float x, float y) {
-            float xPercentage = x * 100f;
-            float yPercentage = y * 100f;
-
-            Log.e(TAG, "lolol");
-        }
     }
 }

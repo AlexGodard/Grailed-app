@@ -29,16 +29,27 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
     ArrayList<Listing> listings = null;
     private LayoutInflater inflater;
     public static final String TAG = ListingsAdapter.class.getSimpleName();
+    private Context context;
 
     public ListingsAdapter(Context context, ArrayList<Listing> listings) {
         inflater = LayoutInflater.from(context);
         this.listings = listings;
+        this.context = context;
     }
 
     @Override
     public ListingViewHolder onCreateViewHolder(ViewGroup viewGroup, int i){
         View view = inflater.inflate(R.layout.grid_cell_layout, viewGroup, false);
         ListingViewHolder holder = new ListingViewHolder(view);
+        for (Listing listing : listings) {
+
+            Picasso.with(context)
+                    .load(Uri.parse("https://process.filepicker.io/AJdAgnqCST4iPtnUxiGtTz/rotate=deg:exif/rotate=deg:0/resize=width:400,fit:crop/output=format:jpg,compress:true,quality:95/" + listing.getCoverPhoto()))
+                    .fetch();
+            Log.i("lol", "lol6546543654653");
+
+
+        }
         return holder;
     }
 
@@ -50,6 +61,8 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
         TextView originalPrice;
         TextView currentPrice;
         TextView size;
+        TextView elapsedTime;
+        TextView lastBumped;
 
         public ListingViewHolder(View itemView){
             super(itemView);
@@ -59,6 +72,8 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
             originalPrice = (TextView) itemView.findViewById(R.id.txtSlashedPrice);
             currentPrice = (TextView) itemView.findViewById(R.id.txtPrice);
             size = (TextView) itemView.findViewById(R.id.txtSize);
+            elapsedTime = (TextView) itemView.findViewById(R.id.txtElapsedTime);
+            //lastBumped = (TextView) itemView.findViewById(R.id.txtLastBumped);
             itemView.setOnClickListener(BrowseFragment.listingOnClickListener);
         }
     }
@@ -75,7 +90,6 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
             prices += + j + "- " + listing.getPriceDrops().get(j) + " ";
         }
 
-        Log.e(TAG, prices);
         if (listing.getPriceDrops().size() > 1) {
             listingViewHolder.originalPrice.setText("$" + listing.getPriceDrops().get(0).toString());
             listingViewHolder.originalPrice.setPaintFlags(listingViewHolder.originalPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -83,11 +97,12 @@ public class ListingsAdapter extends RecyclerView.Adapter<ListingsAdapter.Listin
             listingViewHolder.originalPrice.setText("");
         }
         listingViewHolder.size.setText(listing.getSize().toUpperCase());
-        Log.e(TAG, listingViewHolder.size.getText().toString());
+        listingViewHolder.elapsedTime.setText("Posted " + listing.getElapsedTime());
+        //listingViewHolder.lastBumped.setText("Bumped " + listing.getBumpedTime());
         // Website is using API, add API url before link
-        Uri uri = Uri.parse("https://process.filepicker.io/AJdAgnqCST4iPtnUxiGtTz/rotate=deg:exif/rotate=deg:0/resize=width:960,fit:crop/output=format:jpg,compress:true,quality:95/" + listing.getCoverPhoto());
+        Uri uri = Uri.parse("https://process.filepicker.io/AJdAgnqCST4iPtnUxiGtTz/rotate=deg:exif/rotate=deg:0/resize=width:400,fit:crop/output=format:jpg,compress:true,quality:40/" + listing.getCoverPhoto());
         Context context = listingViewHolder.coverPhoto.getContext();
-        Picasso.with(context).load(uri).into(listingViewHolder.coverPhoto);
+        Picasso.with(context).load(uri).fit().centerCrop().into(listingViewHolder.coverPhoto);
     }
 
     @Override

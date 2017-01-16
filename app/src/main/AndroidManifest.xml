@@ -28,6 +28,15 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="me.godard.grailed_app.ui.ListingActivity" />
         </activity>
+        <activity
+            android:name=".ui.WebViewActivity"
+            android:label="@string/title_activity_listing"
+            android:parentActivityName="me.godard.grailed_app.ui.ListingActivity" >
+            <!-- Parent activity meta-data to support 4.0 and lower -->
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="me.godard.grailed_app.ui.ListingActivity" />
+        </activity>
     </application>
 
 </manifest>

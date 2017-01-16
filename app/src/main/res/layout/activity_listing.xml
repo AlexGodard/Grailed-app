@@ -18,7 +18,8 @@
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -50,7 +51,8 @@
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:weightSum="100">
+            android:weightSum="100"
+            android:layout_marginTop="10dp">
 
             <LinearLayout
                 android:orientation="vertical"
@@ -74,6 +76,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         tools:text="Ace Cash"
+                        tools:textColor="@android:color/black"
                         android:id="@+id/txtTitleAndSize"
                         android:layout_gravity="center_horizontal"
                         android:textColor="@android:color/black"
@@ -155,6 +158,12 @@
             android:layout_marginTop="7dp"
             android:textColor="@android:color/black" />
 
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Go To Web Link"
+            android:id="@+id/btnWebLink" />
+
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
@@ -164,7 +173,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3"
+                android:text="0"
                 android:id="@+id/txtAddedToFittingRoomCount" />
 
             <TextView
@@ -185,7 +194,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="TheAlexGodard&apos;s Details"
+            android:text="null&apos;s Details"
             android:id="@+id/lblSellerDetails"
             android:textColor="@android:color/black"
             android:textSize="18dp" />
@@ -206,7 +215,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Bought &amp; Sold 51 items"
+                    android:text="Bought &amp; Sold 0 items"
                     android:id="@+id/txtBoughtAndSold"
                     android:layout_gravity="left|center_horizontal"
                     android:singleLine="true"
@@ -222,7 +231,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5 ft 10 in, 170 lbs"
+                    android:text="0 ft 0 in, 0 lbs"
                     android:id="@+id/txtMeasurements"
                     android:layout_gravity="left|center_horizontal"
                     android:singleLine="true" />
@@ -236,7 +245,7 @@
                 android:layout_weight="50"
                 android:id="@+id/layFeedback">
 
-                <TextView
+                <!--<TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     tools:text="Item As Described 5.0 / 5"
@@ -261,7 +270,16 @@
                     android:id="@+id/txtCommunicationScore"
                     android:textColor="@android:color/holo_green_light"
                     android:layout_gravity="right"
-                    android:textSize="13dp" />
+                    android:textSize="13dp" />-->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Feedback 5.0 / 5"
+                    android:id="@+id/txtScore"
+                    android:textColor="@android:color/holo_green_light"
+                    android:layout_gravity="right"
+                    android:textSize="13dp" />-->
             </LinearLayout>
 
         </LinearLayout>

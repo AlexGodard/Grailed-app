@@ -17,6 +17,7 @@ public class User {
     private double fastShipperScore;
     private double communicationScore;
     private String heightAndWeigth;
+    private double score;
 
     public User(int id, String username){
         this.id = id;
@@ -113,5 +114,13 @@ public class User {
 
     public void setHeightAndWeigth(String heightAndWeigth) {
         this.heightAndWeigth = heightAndWeigth;
+    }
+
+    public void setScore(double score) {
+        this.score = score;
+    }
+
+    public double getScore() {
+        return score;
     }
 }

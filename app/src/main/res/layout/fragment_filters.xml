@@ -1,17 +1,313 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
     android:layout_height="match_parent" android:paddingLeft="@dimen/activity_horizontal_margin"
     android:paddingRight="@dimen/activity_horizontal_margin"
     android:paddingTop="@dimen/activity_vertical_margin"
-    android:paddingBottom="@dimen/activity_vertical_margin">
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:orientation="vertical"
+    android:id="@+id/linearlayout">
 
-    <me.godard.grailed_app.ui.MultiSpinner.MultiSpinnerSearch
-        android:id="@+id/searchMultiSpinner"
-        android:layout_width="fill_parent"
+    <TextView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:layout_marginTop="20dp" >
-    </me.godard.grailed_app.ui.MultiSpinner.MultiSpinnerSearch>
+        tools:text="Designer"
+        android:text="Designer"
+        android:textColor="@android:color/black"
+        android:textSize="18sp" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="1">
+
+        <me.godard.grailed_app.ui.MultiSpinner.MultiSpinnerSearch
+            android:id="@+id/searchMultiSpinnerDesigners"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@+id/clearDesigner"
+            android:layout_centerVertical="true">
+        </me.godard.grailed_app.ui.MultiSpinner.MultiSpinnerSearch>
+
+        <Button
+            android:id="@+id/clearDesigner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/clear"
+            android:minHeight="10dp"
+            android:minWidth="35dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
 
 
-</RelativeLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Category"
+        android:text="@string/category"
+        android:textColor="@android:color/black"
+        android:textSize="18sp" />
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="1">
+        <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+            android:id="@+id/multiSpinnerCategories"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@+id/clearCategory"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/clearCategory">
+        </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+        <Button
+            android:id="@+id/clearCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clear"
+            android:minHeight="10dp"
+            android:minWidth="35dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Size"
+        android:text="Size"
+        android:textColor="@android:color/black"
+        android:textSize="18dp" />
+
+    <LinearLayout android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:orientation="vertical">
+        <RelativeLayout
+            android:id="@+id/sizeTops"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="1">
+
+            <TextView
+                android:id="@+id/tvSizeTops"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                tools:text="Tops: "
+                android:text="Tops: " />
+            <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+                android:id="@+id/multiSpinnerSizeTops"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@+id/clearSizeTops"
+                android:layout_toEndOf="@+id/tvSizeTops"
+                android:layout_centerVertical="true"
+                android:layout_toLeftOf="@+id/clearSizeTops"
+                android:layout_toRightOf="@+id/tvSizeTops">
+            </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+            <Button
+                android:id="@+id/clearSizeTops"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear"
+                android:minHeight="10dp"
+                android:minWidth="35dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/sizeBottoms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="1">
+
+            <TextView
+                android:id="@+id/tvSizeBottoms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                tools:text="Bottoms: "
+                android:text="Bottoms: " />
+            <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+                android:id="@+id/multiSpinnerSizeBottoms"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@+id/clearSizeBottoms"
+                android:layout_toEndOf="@+id/tvSizeBottoms"
+                android:layout_centerVertical="true"
+                android:layout_toLeftOf="@+id/clearSizeBottoms"
+                android:layout_toRightOf="@+id/tvSizeBottoms">
+            </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+            <Button
+                android:id="@+id/clearSizeBottoms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear"
+                android:minHeight="10dp"
+                android:minWidth="35dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/sizeFootwear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="1">
+
+            <TextView
+                android:id="@+id/tvSizeFootwear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                tools:text="Footwear: "
+                android:text="Footwear: " />
+            <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+                android:id="@+id/multiSpinnerSizeFootwear"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@+id/clearSizeFootwear"
+                android:layout_toEndOf="@+id/tvSizeFootwear"
+                android:layout_centerVertical="true"
+                android:layout_toLeftOf="@+id/clearSizeFootwear"
+                android:layout_toRightOf="@+id/tvSizeFootwear">
+            </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+            <Button
+                android:id="@+id/clearSizeFootwear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear"
+                android:minHeight="10dp"
+                android:minWidth="35dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/sizeAccessories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="1">
+
+            <TextView
+                android:id="@+id/tvSizeAccessories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                tools:text="Accessories: "
+                android:text="Accessories: " />
+            <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+                android:id="@+id/multiSpinnerSizeAccessories"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@+id/clearSizeAccessories"
+                android:layout_toEndOf="@+id/tvSizeAccessories"
+                android:layout_centerVertical="true"
+                android:layout_toLeftOf="@+id/clearSizeAccessories"
+                android:layout_toRightOf="@+id/tvSizeAccessories">
+            </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+            <Button
+                android:id="@+id/clearSizeAccessories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear"
+                android:minHeight="10dp"
+                android:minWidth="35dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/sizeSuiting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="1">
+
+            <TextView
+                android:id="@+id/tvSizeSuiting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                tools:text="Suiting: "
+                android:text="Suiting: " />
+            <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+                android:id="@+id/multiSpinnerSizeSuiting"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@+id/clearSizeSuiting"
+                android:layout_toEndOf="@+id/tvSizeSuiting"
+                android:layout_centerVertical="true"
+                android:layout_toLeftOf="@+id/clearSizeSuiting"
+                android:layout_toRightOf="@+id/tvSizeSuiting">
+            </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+            <Button
+                android:id="@+id/clearSizeSuiting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Clear"
+                android:minHeight="10dp"
+                android:minWidth="35dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+    </LinearLayout>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Location"
+        android:text="Location"
+        android:textColor="@android:color/black"
+        android:textSize="18dp" />
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="1">
+
+        <me.godard.grailed_app.ui.MultiSpinner.MultiSpinner
+            android:id="@+id/multiSpinnerLocations"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@+id/clearLocation"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/clearLocation">
+        </me.godard.grailed_app.ui.MultiSpinner.MultiSpinner>
+
+        <Button
+            android:id="@+id/clearLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clear"
+            android:minHeight="10dp"
+            android:minWidth="35dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true" />
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/applyFilters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/apply_filters_and_search"
+        android:layout_marginTop="20dp" />
+
+
+</LinearLayout>

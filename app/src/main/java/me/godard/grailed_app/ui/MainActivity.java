@@ -51,7 +51,8 @@ public class MainActivity extends AppCompatActivity {
     //private Toolbar mToolbar;
     private TabLayout mTabLayout;
     private ViewPager mPager;
-    private MyPagerAdapter mAdapter;
+    public static MyPagerAdapter mAdapter;
+    public static String browseRequestURL = "http://app.godard.me/listings/page/1?sorting=defa";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -104,6 +105,25 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+    public static void sortListings(int sort) {
+        String param;
+        switch (sort){
+            case 0: param = "defa";
+                break;
+            case 1: param = "date";
+                break;
+            case 2: param = "lowp";
+                break;
+            case 3: param = "high";
+                break;
+            case 4: param = "most";
+                break;
+            default: param = "defa";
+        }
+        BrowseFragment.currentPage = 1;
+        MainActivity.browseRequestURL = browseRequestURL.replace(browseRequestURL.substring(37, 49), "sorting=" + param).replace(browseRequestURL.substring(0, browseRequestURL.indexOf("?")), "http://app.godard.me/listings/page/1");
+    }
+
     public static class MyFragment extends Fragment {
         public static final String ARG_PAGE = "arg_page";
         public MyFragment(){
@@ -153,7 +173,7 @@ class MyPagerAdapter extends FragmentStatePagerAdapter{
         MainActivity.MyFragment myFragment = MainActivity.MyFragment.newInstance(position);
         //MainActivity.MyFragment myFragment = new MainActivity.MyFragment();
 
-        // First tab is BrowseActivity, second is Filters
+        // First tab is BrowseFragment, second is Filters
         switch (position) {
             case 0: return new BrowseFragment();
             case 1: return new FiltersFragment();
@@ -163,7 +183,7 @@ class MyPagerAdapter extends FragmentStatePagerAdapter{
 
     @Override
     public int getCount() {
-        return 3;
+        return 2;
     }
 
     @Override
